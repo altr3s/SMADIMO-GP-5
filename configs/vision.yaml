@@ -1,0 +1,42 @@
+project:
+  name: stylehub-fashion-classification
+  seed: 676767
+
+paths:
+  raw_csv_candidates:
+    - data/raw/styles.csv
+    - archive/styles.csv
+    - styles.csv
+  image_dir_candidates:
+    - data/raw/images
+    - archive/images
+    - images
+  processed_dir: data/processed
+  reports_dir: reports
+
+dataset:
+  id_col: id
+  target_col: masterCategory
+  text_col: productDisplayName
+  min_class_count: 7
+  reuse_tabular_split: true
+  compute_image_sha1: false
+  include_leakage_features: false
+  categorical_features:
+    - gender
+    - baseColour
+    - season
+    - usage
+  leakage_categorical_features:
+    - subCategory
+    - articleType
+  numeric_features:
+    - year
+    - name_length
+    - name_word_count
+
+split:
+  train_size: 0.70
+  val_size: 0.15
+  test_size: 0.15
+  stratify: true
