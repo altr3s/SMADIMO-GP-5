@@ -1,6 +1,6 @@
 project:
   name: stylehub-fashion-classification
-  seed: 676767
+  seed: 42
 
 paths:
   raw_csv_candidates:
@@ -40,3 +40,45 @@ split:
   val_size: 0.15
   test_size: 0.15
   stratify: true
+
+mlflow:
+  tracking_uri: ./mlruns
+  experiment_name: GP5_stylehub_vision
+
+training:
+  image_size: [224, 224]
+  batch_size: 64
+  epochs: 15
+  patience: 4
+  reduce_lr_patience: 2
+  validation_metric: val_loss
+  class_weight: true
+  log_train_val_artifacts: true
+
+experiments:
+  simple_cnn:
+    architecture: simple_cnn
+    description: CNN from scratch with four convolutional blocks and GAP.
+    learning_rate: 0.001
+    dropout: 0.35
+    augmentation: standard
+    weights: null
+    trainable_backbone: true
+
+  mobilenet_v2:
+    architecture: mobilenet_v2
+    description: MobileNetV2 transfer learning with frozen ImageNet backbone.
+    learning_rate: 0.0005
+    dropout: 0.30
+    augmentation: standard
+    weights: imagenet
+    trainable_backbone: false
+
+  efficientnet_b0:
+    architecture: efficientnet_b0
+    description: EfficientNetB0 transfer learning; third backbone family and advanced CV approach.
+    learning_rate: 0.0004
+    dropout: 0.35
+    augmentation: standard
+    weights: imagenet
+    trainable_backbone: false

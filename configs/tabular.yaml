@@ -34,3 +34,58 @@ split:
   val_size: 0.15
   test_size: 0.15
   stratify: true
+
+mlflow:
+  tracking_uri: ./mlruns
+  experiment_name: GP5_stylehub_tabular
+
+training:
+  batch_size: 256
+  epochs: 40
+  patience: 7
+  reduce_lr_patience: 3
+  validation_metric: val_loss
+  log_train_val_artifacts: true
+
+experiments:
+  mlp_shallow:
+    family: dense_mlp
+    description: 1 hidden layer, ReLU, no dropout. Capacity-light baseline MLP.
+    hidden_units: [128]
+    activation: relu
+    dropout_rates: [0.0]
+    batch_norm: false
+    l2: 0.0
+    learning_rate: 0.001
+
+  mlp_deep_dropout:
+    family: dense_mlp
+    description: 3 hidden layers, ReLU, dropout regularization.
+    hidden_units: [512, 256, 128]
+    activation: relu
+    dropout_rates: [0.30, 0.20, 0.10]
+    batch_norm: false
+    l2: 0.0
+    learning_rate: 0.001
+
+  mlp_gelu_l2:
+    family: dense_mlp
+    description: GELU MLP with BatchNorm and L2 regularization.
+    hidden_units: [384, 192, 96]
+    activation: gelu
+    dropout_rates: [0.25, 0.20, 0.10]
+    batch_norm: true
+    l2: 0.0001
+    learning_rate: 0.0007
+
+  entity_embeddings:
+    family: entity_embeddings
+    description: Advanced tabular DL approach with categorical entity embeddings + MLP head.
+    embedding_dim_strategy: sqrt
+    hidden_units: [256, 128]
+    activation: relu
+    dropout_rates: [0.25, 0.15]
+    batch_norm: true
+    l2: 0.0001
+    learning_rate: 0.001
+
